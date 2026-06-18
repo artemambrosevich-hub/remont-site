@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #fdf8ef;
+  --color-brand-100: #f9edd8;
+  --color-brand-200: #f0d9a8;
+  --color-brand-300: #e4bf72;
+  --color-brand-400: #d4a853;
+  --color-brand-500: #c4923a;
+  --color-brand-600: #a67a2e;
+  --color-brand-700: #876325;
+
+  --color-warm-50: #faf8f5;
+  --color-warm-100: #f3efe8;
+  --color-warm-200: #e8e2d8;
+  --color-warm-300: #d5cdc0;
+  --color-warm-400: #b8aea0;
+  --color-warm-500: #968c80;
+
+  --color-graphite-50: #f8f8f9;
+  --color-graphite-100: #ececee;
+  --color-graphite-200: #d8d8dc;
+  --color-graphite-300: #b0b0b8;
+  --color-graphite-400: #888890;
+  --color-graphite-500: #6a6a72;
+  --color-graphite-600: #525258;
+  --color-graphite-700: #3d3d42;
+  --color-graphite-800: #2e2e32;
+  --color-graphite-900: #222226;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-warm-50 text-graphite-700 antialiased;
+}
+
+::selection {
+  @apply bg-brand-200/60 text-graphite-900;
+}
+
+.section-padding {
+  @apply px-6 py-32 sm:px-10 lg:px-14 lg:py-44;
+}
+
+.section-padding-sm {
+  @apply px-6 py-24 sm:px-10 lg:px-14 lg:py-32;
+}
+
+.container-wide {
+  @apply mx-auto max-w-5xl;
+}
+
+.prose-heading {
+  @apply font-display font-medium tracking-tight text-graphite-900;
+}
+
+.prose-body {
+  @apply text-base leading-loose text-graphite-600 sm:text-lg;
+}
+
+.surface {
+  @apply rounded-3xl bg-white/50;
+}
+
+.surface-light {
+  @apply rounded-3xl bg-white/30;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-full bg-brand-600 px-8 py-4 text-sm font-medium tracking-wide text-white transition-colors hover:bg-brand-700;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center rounded-full border border-graphite-300/40 bg-transparent px-8 py-4 text-sm font-medium tracking-wide text-graphite-800 transition-colors hover:border-graphite-400 hover:bg-white/40;
+}
+
+.section-muted {
+  @apply bg-warm-100/50;
+}
+
+.card-hover {
+  @apply transition-colors duration-300 hover:bg-white/60;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out forwards;
+}
